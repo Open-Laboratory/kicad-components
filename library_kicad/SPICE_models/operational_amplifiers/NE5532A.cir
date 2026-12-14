@@ -1,0 +1,19 @@
+.SUBCKT NE5532A 1 2 3
+* EWB Version 4 - 3 Terminal Opamp Model
+* A= 100000 RI= 300000 RO= 0.3 VSW+= 13.5 VSW-= -13.5
+* Vos= 0.0005 Ibs= 2e-007 Ios= 1e-008 SR+= 900000
+* fu= 1e+007 fp2= 1e+032 CC= 3e-011
+    Vos 4 1 DC 0.0005V
+    Ib1 4 0 2.05e-007A
+    Ib2 2 0 1.95e-007A
+    G1 0 5 4 2 0.0464159
+    G2 0 6 5 0 154.72
+    G3 0 3 6 0 154.72
+    Ri 4 2 300000ohm
+    R1 5 0 1000ohm
+    R2 6 0 0.3ohm
+    R3 3 0 0.3ohm
+    C1 5 0 1.59155e-006 
+    C2 6 0 5.30516e-033 
+    Cc 5 0 3e-011 
+.ENDS
