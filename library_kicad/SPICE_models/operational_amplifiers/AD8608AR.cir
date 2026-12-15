@@ -8,6 +8,13 @@
 * model indicates your acceptance of the terms and provisions in
 * the License Statement.
 *
+.SUBCKT AD8608_QUADRO 1 2 3 4 5 6 7 8 9 10 11 12 13 14
+XA 3 2 4 11 1 AD8608/AD
+XB 5 6 4 11 7 AD8608/AD
+XC 10 9 4 11 8 AD8608/AD
+XD 12 13 4 11 14 AD8608/AD
+.ENDS
+*
 * Node Assignments
 *			noninverting input
 *			|	inverting input
