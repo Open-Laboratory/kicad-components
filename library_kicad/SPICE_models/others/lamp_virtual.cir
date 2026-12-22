@@ -1,0 +1,32 @@
+* Electro-thermal incandescent lamp model
+* Pins: 1 = anode, 2 = cathode
+* Parameters:
+*   R0    = cold resistance at Tamb (Ohms)
+*   Rhot  = steady-state hot resistance at rated power (Ohms)
+*   TAU   = thermal time constant (seconds)
+*   TEMP_RISE = steady-state filament temp rise at rated power (K)
+*   Tamb  = ambient temperature (°С)
+
+* Lamp CMH10-55-2 (10V, 0.055A, 0.55Vatt)
+*.subckt ILAMP 1 2 params: R0=18.182 Rhot=181.82 TAU=0.05 TEMP_RISE=2373 Tamb=24
+
+* Lamp CMH6-80-2 (6V, 0.08A, 0.48Vatt)
+*.subckt ILAMP 1 2 params: R0=7.5 Rhot=75 TAU=0.05 TEMP_RISE=2373 Tamb=24
+
+* Lamp MH6.3-0.3 (6.3V, 0.3A, 1.89Vatt)
+.subckt ILAMP 1 2 params: R0=2.1 Rhot=21 TAU=0.05 TEMP_RISE=2373 Tamb=24
+* Thermal capacitance Cth = TAU / Rth; normalize Rth = 1 Ohm so V(th) = temperature rise (K)
+.param RTH=1.0
+.param CTH={TAU/RTH}
+* Power-law resistance approximation: R(T) = R0 * (1 + T/Tamb)^p
+.param PEXP={log(Rhot/R0)/log(1 + TEMP_RISE/(Tamb+273.15))}
+
+* Electrical filament resistor controlled by thermal node V(th)
+B_FIL 1 2 I=V(1,2)/max(1m, {R0}*pow(max(0.01, 1 + V(th)/(Tamb+273.15)), {PEXP}))
+
+* Thermal network: instantaneous electrical power drives heat into Cth
+B_SRC 0 th I=V(1,2)*I(B_FIL)
+C_TH th 0 {CTH}
+* Heat loss scaled so V(th) reaches TEMP_RISE when P = (V_rated^2)/Rhot
+R_TH th 0 {RTH}
+.ends ILAMP
